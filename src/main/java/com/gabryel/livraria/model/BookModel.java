@@ -1,0 +1,47 @@
+package com.gabryel.livraria.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+@Entity
+@Table(name = "tb_book")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class BookModel implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private UUID id;
+
+    @Column(nullable = false, unique = true)
+    private String name;
+
+    @Column(nullable = false)
+    private LocalDate publicationDate;
+
+//    ManyToOne
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "publisher_id", nullable = false)
+    private PublisherModel publisher;
+
+//    @ManyToMany
+    @ManyToMany(mappedBy = "bookModels", fetch = FetchType.LAZY)
+    private Set<AuthorModel> author = new HashSet<>();
+
+//    @OneToMany
+    @OneToMany(mappedBy = "")
+    private Set<CommentModel> comment = new HashSet<>();
+}
