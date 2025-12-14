@@ -24,6 +24,9 @@ public class CommentModel implements Serializable {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
+    @Column(nullable = false)
+    private String name;
+
     @Column(nullable = false, length = 300)
     private String comment;
 
