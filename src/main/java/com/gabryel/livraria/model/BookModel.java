@@ -42,6 +42,6 @@ public class BookModel implements Serializable {
     private Set<AuthorModel> author = new HashSet<>();
 
 //    @OneToMany
-    @OneToMany(mappedBy = "")
+    @OneToMany(mappedBy = "bookModel")
     private Set<CommentModel> comment = new HashSet<>();
 }
