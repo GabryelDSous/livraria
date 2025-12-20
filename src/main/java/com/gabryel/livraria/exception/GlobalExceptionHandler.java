@@ -11,6 +11,18 @@ import java.time.LocalDateTime;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(BookException.class)
+    public ResponseEntity<ErrorMessage> hundleBookException(BookException ex, HttpServletRequest request){
+        ErrorMessage error = new ErrorMessage(
+                LocalDateTime.now(),
+                ex.getHttpStatus(),
+                ex.getError(),
+                ex.getMessage(),
+                request.getPathInfo()
+        );
+        return ResponseEntity.status(ex.getHttpStatus()).body(error);
+    }
+
     @ExceptionHandler(AuthorException.class)
     public ResponseEntity<ErrorMessage> hundleAuthorException(AuthorException ex, HttpServletRequest request){
         ErrorMessage error = new ErrorMessage(

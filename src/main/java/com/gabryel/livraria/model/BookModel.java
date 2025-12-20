@@ -33,8 +33,8 @@ public class BookModel implements Serializable {
     private LocalDate publicationDate;
 
 //    ManyToOne
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    @JoinColumn(name = "publisher_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY) // optional = true
+    @JoinColumn(name = "publisher_id") // nullable = true
     private PublisherModel publisher;
 
 //    @ManyToMany

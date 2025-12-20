@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @CrossOrigin(origins = "*")
 @RequestMapping("/authors")
@@ -20,5 +22,11 @@ public class AuthorController {
     public ResponseEntity<AuthorResponseDto> toCreate(@RequestBody @Valid AuthorRequestDto requestDto){
         AuthorResponseDto responseDto = authorService.toCreate(requestDto);
         return ResponseEntity.ok(responseDto);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<AuthorResponseDto>> toListAll(){
+        List<AuthorResponseDto> models = authorService.toListAll();
+        return ResponseEntity.ok(models);
     }
 }
