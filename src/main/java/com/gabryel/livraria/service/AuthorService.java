@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
@@ -39,6 +40,7 @@ public class AuthorService {
 
     public List<AuthorResponseDto> toListAll(){
         List<AuthorModel> models = authorRepository.findAll();
+        models.sort(Comparator.comparing(AuthorModel::getName));
         if(models.isEmpty())
             throw new AuthorException("Authors does not exist", HttpStatus.NOT_FOUND.value(), "Not Found");
         return models.stream()
@@ -61,5 +63,29 @@ public class AuthorService {
         authorModel.saveBook(bookModel);
         AuthorModel saved = authorRepository.save(authorModel);
         return AuthorMapper.toAuthorBook(saved);
+    }
+
+    @Transactional
+    public void toDeleteBook(Author_Books_RequestDto dto){
+        AuthorModel authorModel = authorRepository.findById(dto.id_author())
+                .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        BookModel bookModel = bookRepository.findById(dto.id_book())
+                .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        authorModel.deleteBook(bookModel);
+    }
+
+    @Transactional
+    public AuthorResponseDto toUpdate(UUID id, AuthorRequestDto dto){
+        AuthorModel model = authorRepository.findById(id)
+                .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        model.setName(dto.getName());
+        return AuthorMapper.toDto(model);
+    }
+
+    @Transactional
+    public void toDelete(UUID id){
+        AuthorModel model = authorRepository.findById(id)
+                .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        authorRepository.delete(model);
     }
 }
