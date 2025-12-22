@@ -13,14 +13,12 @@ public class AuthorMapper {
 
     public static AuthorModel toModel(AuthorRequestDto dto){
         AuthorModel model = new AuthorModel();
-        model.setName(dto.getName());
+        model.setName(dto.name());
         return model;
     }
 
     public static AuthorResponseDto toDto(AuthorModel model){
-        AuthorResponseDto dto = new AuthorResponseDto();
-        dto.setId(model.getId());
-        dto.setName(model.getName());
+        AuthorResponseDto dto = new AuthorResponseDto(model.getId(), model.getName());
         return dto;
     }
 

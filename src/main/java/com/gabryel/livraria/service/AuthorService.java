@@ -30,9 +30,9 @@ public class AuthorService {
 
     @Transactional
     public AuthorResponseDto toCreate(AuthorRequestDto dto){
-        List<AuthorModel> models = authorRepository.findByNameContainingIgnoreCase(dto.getName());
+        List<AuthorModel> models = authorRepository.findByNameContainingIgnoreCase(dto.name());
         if(!models.isEmpty())
-            throw new AuthorException("Author with name: '" + dto.getName() + "' already exist", HttpStatus.CONFLICT.value(), "Conflict");
+            throw new AuthorException("Author with name: '" + dto.name() + "' already exist", HttpStatus.CONFLICT.value(), "Conflict");
         AuthorModel model = AuthorMapper.toModel(dto);
         AuthorModel saved = authorRepository.save(model);
         return AuthorMapper.toDto(saved);
@@ -78,7 +78,7 @@ public class AuthorService {
     public AuthorResponseDto toUpdate(UUID id, AuthorRequestDto dto){
         AuthorModel model = authorRepository.findById(id)
                 .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        model.setName(dto.getName());
+        model.setName(dto.name());
         return AuthorMapper.toDto(model);
     }
 
