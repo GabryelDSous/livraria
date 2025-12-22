@@ -22,5 +22,5 @@ public class CommentRequestDto {
     private String comment;
 
     @NotNull
-    private UUID id_book;
+    private UUID book_id;
 }

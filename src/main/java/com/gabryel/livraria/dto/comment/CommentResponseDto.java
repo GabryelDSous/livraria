@@ -16,11 +16,11 @@ public class CommentResponseDto {
 
     private UUID id;
 
-    private UUID id_book;
-
     private String name;
 
     private String comment;
 
     private LocalDateTime postingDate;
+
+    private String book_name;
 }

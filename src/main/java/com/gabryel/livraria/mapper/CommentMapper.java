@@ -13,7 +13,6 @@ public class CommentMapper {
         model.setName(dto.getName());
         model.setComment(dto.getComment());
         model.setPostingDate(LocalDateTime.now());
-        model.setId_book(dto.getId_book());
         return model;
     }
 
@@ -23,7 +22,9 @@ public class CommentMapper {
         dto.setName(model.getName());
         dto.setComment(model.getComment());
         dto.setPostingDate(model.getPostingDate());
-        dto.setId_book(model.getId_book());
+        dto.setBook_name(
+                model.getBookModel()==null?"has no book":model.getBookModel().getName()
+        );
         return dto;
     }
 }

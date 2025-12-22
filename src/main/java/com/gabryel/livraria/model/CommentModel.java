@@ -33,8 +33,8 @@ public class CommentModel implements Serializable {
     @Column(nullable = false)
     private LocalDateTime postingDate;
 
-//    ManyToOne optional = false, , nullable = false
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "book_id")
+//  ManyToOne
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "book_id", nullable = false)
     private BookModel bookModel;
 }

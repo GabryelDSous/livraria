@@ -28,10 +28,10 @@ public class CommentService {
 
     @Transactional
     public CommentResponseDto toCreate(CommentRequestDto dto){
-        Optional<BookModel> bookModel = bookRepository.findById(dto.getId_book());
-        if(bookModel.isEmpty())
-            throw new BookException("Books does not exist", HttpStatus.NOT_FOUND.value(), "Not Found");
+        BookModel bookModel = bookRepository.findById(dto.getBook_id())
+                .orElseThrow(() -> new BookException("Books does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         CommentModel model = CommentMapper.toModel(dto);
+        model.setBookModel(bookModel);
         CommentModel saved = commentRepository.save(model);
         return CommentMapper.toDto(saved);
     }
