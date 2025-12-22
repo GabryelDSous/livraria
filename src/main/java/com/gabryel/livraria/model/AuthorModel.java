@@ -1,10 +1,12 @@
 package com.gabryel.livraria.model;
 
+import com.gabryel.livraria.exception.AuthorException;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.http.HttpStatus;
 
 import java.io.Serializable;
 import java.util.HashSet;
@@ -36,4 +38,8 @@ public class AuthorModel implements Serializable {
             inverseJoinColumns = @JoinColumn(name = "book_id")
     )
     private Set<BookModel> bookModels = new HashSet<>();
+
+    public void saveBook(BookModel model){
+        this.bookModels.add(model);
+    }
 }
