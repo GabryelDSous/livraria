@@ -10,20 +10,19 @@ public class CommentMapper {
 
     public static CommentModel toModel(CommentRequestDto dto){
         CommentModel model = new CommentModel();
-        model.setName(dto.getName());
-        model.setComment(dto.getComment());
+        model.setName(dto.name());
+        model.setComment(dto.comment());
         model.setPostingDate(LocalDateTime.now());
         return model;
     }
 
     public static CommentResponseDto toDto(CommentModel model){
-        CommentResponseDto dto = new CommentResponseDto();
-        dto.setId(model.getId());
-        dto.setName(model.getName());
-        dto.setComment(model.getComment());
-        dto.setPostingDate(model.getPostingDate());
-        dto.setBook_name(
-                model.getBookModel()==null?"has no book":model.getBookModel().getName()
+        CommentResponseDto dto = new CommentResponseDto(
+                model.getId(),
+                model.getName(),
+                model.getComment(),
+                model.getPostingDate(),
+                model.getBookModel().getName()
         );
         return dto;
     }

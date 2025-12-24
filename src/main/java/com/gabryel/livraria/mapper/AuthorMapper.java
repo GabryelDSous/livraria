@@ -22,7 +22,7 @@ public class AuthorMapper {
         return dto;
     }
 
-    public static Author_BooksResponseDto toAuthorBook(AuthorModel model){
+    public static Author_BooksResponseDto toSaveAuthorBook(AuthorModel model){
         List<String> booksName = new ArrayList<>();
             for(BookModel bookModel:model.getBookModels()){
                 booksName.add(bookModel.getName());

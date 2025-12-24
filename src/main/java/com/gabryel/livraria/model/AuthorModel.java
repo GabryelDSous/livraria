@@ -41,6 +41,7 @@ public class AuthorModel implements Serializable {
 
     public void saveBook(BookModel model){
         this.bookModels.add(model);
+        model.getAuthor().add(this);
     }
 
     public void deleteBook(BookModel bookModel){

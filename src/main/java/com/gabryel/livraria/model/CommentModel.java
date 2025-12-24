@@ -37,4 +37,9 @@ public class CommentModel implements Serializable {
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "book_id", nullable = false)
     private BookModel bookModel;
+
+    public void saveBook(BookModel model){
+        this.setBookModel(model);
+        model.getComment().add(this);
+    }
 }

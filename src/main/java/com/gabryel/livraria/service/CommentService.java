@@ -14,9 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import javax.xml.stream.events.Comment;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CommentService {
@@ -28,12 +26,12 @@ public class CommentService {
 
     @Transactional
     public CommentResponseDto toCreate(CommentRequestDto dto){
-        BookModel bookModel = bookRepository.findById(dto.getBook_id())
+        BookModel bookModel = bookRepository.findById(dto.bookId())
                 .orElseThrow(() -> new BookException("Books does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         CommentModel model = CommentMapper.toModel(dto);
-        model.setBookModel(bookModel);
-        CommentModel saved = commentRepository.save(model);
-        return CommentMapper.toDto(saved);
+        model.saveBook(bookModel);
+        CommentModel commentModel = commentRepository.save(model);
+        return CommentMapper.toDto(model);
     }
 
     public List<CommentResponseDto> toListAll(){

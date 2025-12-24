@@ -44,4 +44,9 @@ public class BookModel implements Serializable {
 //    @OneToMany
     @OneToMany(mappedBy = "bookModel")
     private Set<CommentModel> comment = new HashSet<>();
+
+    public void savePublisher(PublisherModel model){
+        this.publisher = model;
+        model.getBookModels().add(this);
+    }
 }

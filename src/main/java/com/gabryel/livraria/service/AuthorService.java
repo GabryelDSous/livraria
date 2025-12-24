@@ -51,7 +51,7 @@ public class AuthorService {
     public Author_BooksResponseDto toFindById(UUID id){
         AuthorModel model = authorRepository.findById(id)
                 .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        return AuthorMapper.toAuthorBook(model);
+        return AuthorMapper.toSaveAuthorBook(model);
     }
 
     @Transactional
@@ -61,8 +61,7 @@ public class AuthorService {
         BookModel bookModel = bookRepository.findById(dto.id_book())
                 .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         authorModel.saveBook(bookModel);
-        AuthorModel saved = authorRepository.save(authorModel);
-        return AuthorMapper.toAuthorBook(saved);
+        return AuthorMapper.toSaveAuthorBook(authorModel);
     }
 
     @Transactional

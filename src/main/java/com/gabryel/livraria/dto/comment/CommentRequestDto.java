@@ -2,25 +2,11 @@ package com.gabryel.livraria.dto.comment;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.util.UUID;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-public class CommentRequestDto {
+public record CommentRequestDto(@NotBlank String name,
+                                @NotBlank String comment,
+                                @NotNull UUID bookId) {
 
-    @NotBlank
-    private String name;
-
-    @NotBlank
-    private String comment;
-
-    @NotNull
-    private UUID book_id;
 }
