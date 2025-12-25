@@ -11,14 +11,15 @@ public class PublisherMapper {
 
     public static PublisherModel toModel(PublisherRequestDto dto){
         PublisherModel model = new PublisherModel();
-        model.setName(dto.getName());
+        model.setName(dto.name());
         return model;
     }
 
     public static PublisherResponseDto toDto(PublisherModel model){
-        PublisherResponseDto dto = new PublisherResponseDto();
-        dto.setId(model.getId());
-        dto.setName(model.getName());
+        PublisherResponseDto dto = new PublisherResponseDto(
+                model.getId(),
+                model.getName()
+        );
         return dto;
     }
 }

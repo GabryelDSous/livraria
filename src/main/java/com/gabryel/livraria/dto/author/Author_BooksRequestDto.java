@@ -1,0 +1,9 @@
+package com.gabryel.livraria.dto.author;
+
+import jakarta.validation.constraints.NotNull;
+
+import java.util.UUID;
+
+public record Author_BooksRequestDto(@NotNull UUID id_author,
+                                     @NotNull UUID id_book) {
+}

@@ -3,7 +3,7 @@ package com.gabryel.livraria.service;
 import com.gabryel.livraria.dto.author.AuthorRequestDto;
 import com.gabryel.livraria.dto.author.AuthorResponseDto;
 import com.gabryel.livraria.dto.author.Author_BooksResponseDto;
-import com.gabryel.livraria.dto.author.Author_Books_RequestDto;
+import com.gabryel.livraria.dto.author.Author_BooksRequestDto;
 import com.gabryel.livraria.exception.AuthorException;
 import com.gabryel.livraria.exception.BookException;
 import com.gabryel.livraria.mapper.AuthorMapper;
@@ -55,7 +55,7 @@ public class AuthorService {
     }
 
     @Transactional
-    public Author_BooksResponseDto toSaveBooks(Author_Books_RequestDto dto){
+    public Author_BooksResponseDto toSaveBooks(Author_BooksRequestDto dto){
         AuthorModel authorModel = authorRepository.findById(dto.id_author())
                 .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         BookModel bookModel = bookRepository.findById(dto.id_book())
@@ -65,7 +65,7 @@ public class AuthorService {
     }
 
     @Transactional
-    public void toDeleteBook(Author_Books_RequestDto dto){
+    public void toDeleteBook(Author_BooksRequestDto dto){
         AuthorModel authorModel = authorRepository.findById(dto.id_author())
                 .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         BookModel bookModel = bookRepository.findById(dto.id_book())

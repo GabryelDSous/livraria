@@ -21,11 +21,21 @@ public class PublisherService {
 
     @Transactional
     public PublisherResponseDto toCreate(PublisherRequestDto dto){
-        List<PublisherModel> model = publisherRepository.findByNameContainingIgnoreCase(dto.getName());
+        List<PublisherModel> model = publisherRepository.findByNameContainingIgnoreCase(dto.name());
         if(!model.isEmpty())
-            throw new PublisherException("Publisher with name: '"+ dto.getName() +"' already exists", HttpStatus.CONFLICT.value(), "Conflict");
+            throw new PublisherException("Publisher with name: '" + dto.name() + "' already exists", HttpStatus.CONFLICT.value(), "Conflict");
         PublisherModel publisherModel = PublisherMapper.toModel(dto);
         PublisherModel saved = publisherRepository.save(publisherModel);
         return PublisherMapper.toDto(saved);
     }
+
+    public List<PublisherResponseDto> toListAll(){
+        List<PublisherModel> models = publisherRepository.findAll();
+        if(models.isEmpty())
+            throw new PublisherException("Publisher does not exists", HttpStatus.CONFLICT.value(), "Conflict");
+        return models.stream()
+                .map(PublisherMapper::toDto)
+                .toList();
+    }
+
 }

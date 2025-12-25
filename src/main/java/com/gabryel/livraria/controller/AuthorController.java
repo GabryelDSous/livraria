@@ -3,7 +3,7 @@ package com.gabryel.livraria.controller;
 import com.gabryel.livraria.dto.author.AuthorRequestDto;
 import com.gabryel.livraria.dto.author.AuthorResponseDto;
 import com.gabryel.livraria.dto.author.Author_BooksResponseDto;
-import com.gabryel.livraria.dto.author.Author_Books_RequestDto;
+import com.gabryel.livraria.dto.author.Author_BooksRequestDto;
 import com.gabryel.livraria.service.AuthorService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,13 +41,13 @@ public class AuthorController {
     }
 
     @PostMapping("/save-book")
-    public ResponseEntity<Author_BooksResponseDto> toSaveBook(@RequestBody @Valid Author_Books_RequestDto requestDto){
+    public ResponseEntity<Author_BooksResponseDto> toSaveBook(@RequestBody @Valid Author_BooksRequestDto requestDto){
         Author_BooksResponseDto responseDto = authorService.toSaveBooks(requestDto);
         return ResponseEntity.ok(responseDto);
     }
 
     @DeleteMapping
-    public ResponseEntity<String> toDeleteBook(@RequestBody @Valid Author_Books_RequestDto requestDto){
+    public ResponseEntity<String> toDeleteBook(@RequestBody @Valid Author_BooksRequestDto requestDto){
         authorService.toDeleteBook(requestDto);
         return ResponseEntity.ok("Book was deleted!");
     }
