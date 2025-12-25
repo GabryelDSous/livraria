@@ -27,15 +27,6 @@ public class BookMapper {
         return dto;
     }
 
-    public static Book_AuthorResponseDto toSaveBookAuthor(BookModel model){
-        Book_AuthorResponseDto dto = new Book_AuthorResponseDto(
-                model.getId(),
-                model.getName(),
-                model.getPublicationDate(),
-                model.getAuthor().stream().map(AuthorModel::getName).toList());
-        return dto;
-    }
-
     public static Book_AllResponseDto toListAllBooksDate(BookModel model){
         List<String> authorNames = new ArrayList<>();
         for(AuthorModel authorName:model.getAuthor())
