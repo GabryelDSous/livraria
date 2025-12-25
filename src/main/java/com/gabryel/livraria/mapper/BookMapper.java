@@ -6,9 +6,11 @@ import com.gabryel.livraria.dto.book.BookResponseDto;
 import com.gabryel.livraria.dto.book.Book_AllResponseDto;
 import com.gabryel.livraria.dto.book.Book_AuthorResponseDto;
 import com.gabryel.livraria.dto.comment.Comment_BookResponseDto;
+import com.gabryel.livraria.dto.publisher.PublisherResponseDto;
 import com.gabryel.livraria.model.AuthorModel;
 import com.gabryel.livraria.model.BookModel;
 import com.gabryel.livraria.model.CommentModel;
+import com.gabryel.livraria.model.PublisherModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,6 +44,7 @@ public class BookMapper {
                 model.getId(),
                 model.getName(),
                 model.getPublicationDate(),
+                model.getPublisher()==null?"Have no a Publisher":model.getPublisher().getName(),
                 authorNames,
                 commentModels
         );
