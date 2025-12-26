@@ -2,6 +2,7 @@ package com.gabryel.livraria.service;
 
 import com.gabryel.livraria.dto.comment.CommentRequestDto;
 import com.gabryel.livraria.dto.comment.CommentResponseDto;
+import com.gabryel.livraria.dto.comment.Comment_UpdateRequestDto;
 import com.gabryel.livraria.exception.BookException;
 import com.gabryel.livraria.exception.CommentException;
 import com.gabryel.livraria.mapper.CommentMapper;
@@ -15,6 +16,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class CommentService {
@@ -30,7 +32,6 @@ public class CommentService {
                 .orElseThrow(() -> new BookException("Books does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         CommentModel model = CommentMapper.toModel(dto);
         model.saveBook(bookModel);
-        CommentModel commentModel = commentRepository.save(model);
         return CommentMapper.toDto(model);
     }
 
@@ -41,5 +42,35 @@ public class CommentService {
         return models.stream()
                 .map(CommentMapper::toDto)
                 .toList();
+    }
+
+    public CommentResponseDto toFindById(UUID id){
+        CommentModel model = commentRepository.findById(id)
+                .orElseThrow(() -> new CommentException("Comment does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        return CommentMapper.toDto(model);
+    }
+
+    public List<CommentResponseDto> toFindByName(String name){
+        List<CommentModel> model = commentRepository.findByNameContainingIgnoreCase(name);
+        if(model.isEmpty())
+            throw new CommentException("Comment does not exist", HttpStatus.NOT_FOUND.value(), "Not Found");
+        return model.stream()
+                .map(CommentMapper::toDto)
+                .toList();
+    }
+
+    @Transactional
+    public CommentResponseDto toUpdateComment(UUID id, Comment_UpdateRequestDto requestDto){
+        CommentModel commentModel = commentRepository.findById(id)
+                .orElseThrow(() -> new CommentException("Comment does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        commentModel.setComment(requestDto.comment());
+        return CommentMapper.toDto(commentModel);
+    }
+
+    @Transactional
+    public void toDeleteComment(UUID id){
+        CommentModel commentModel = commentRepository.findById(id)
+                .orElseThrow(() -> new CommentException("Comment does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        commentRepository.delete(commentModel);
     }
 }

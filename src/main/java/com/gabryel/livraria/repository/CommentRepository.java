@@ -9,5 +9,5 @@ import java.util.UUID;
 
 @Repository
 public interface CommentRepository extends JpaRepository<CommentModel, UUID> {
-    List<CommentModel> findByCommentContainingIgnoreCase(String name);
+    List<CommentModel> findByNameContainingIgnoreCase(String name);
 }
