@@ -46,5 +46,6 @@ public class AuthorModel implements Serializable {
 
     public void deleteBook(BookModel bookModel){
         this.bookModels.remove(bookModel);
+        bookModel.getAuthor().remove(this);
     }
 }

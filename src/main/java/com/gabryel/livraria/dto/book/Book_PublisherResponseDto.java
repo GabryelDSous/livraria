@@ -1,4 +1,4 @@
 package com.gabryel.livraria.dto.book;
 
-public class Book_PublisherResponseDto {
+public record Book_PublisherResponseDto(String bookName, String bookPublisher) {
 }

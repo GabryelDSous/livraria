@@ -1,13 +1,13 @@
 package com.gabryel.livraria.service;
 
 import com.gabryel.livraria.dto.book.*;
-import com.gabryel.livraria.exception.AuthorException;
 import com.gabryel.livraria.exception.BookException;
+import com.gabryel.livraria.exception.PublisherException;
 import com.gabryel.livraria.mapper.BookMapper;
-import com.gabryel.livraria.model.AuthorModel;
 import com.gabryel.livraria.model.BookModel;
-import com.gabryel.livraria.repository.AuthorRepository;
+import com.gabryel.livraria.model.PublisherModel;
 import com.gabryel.livraria.repository.BookRepository;
+import com.gabryel.livraria.repository.PublisherRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -22,7 +22,7 @@ public class BookService {
     @Autowired
     private BookRepository bookRepository;
     @Autowired
-    private AuthorRepository authorRepository;
+    private PublisherRepository publisherRepository;
 
     @Transactional
     public BookResponseDto toCreate(BookRequestDto dto){
@@ -45,10 +45,40 @@ public class BookService {
 
     public Book_AllResponseDto toFindById(UUID id){
         BookModel model = bookRepository.findById(id)
-                .orElseThrow(() -> new BookException("Books does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+                .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         return BookMapper.toListAllBooksDate(model);
     }
 
-//    public
+    @Transactional
+    public Book_PublisherResponseDto toSavePublisher(Book_PublisherRequestDto dto){
+        BookModel bookModel = bookRepository.findById(dto.id_book())
+                .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        PublisherModel publisherModel = publisherRepository.findById(dto.id_publisher())
+                .orElseThrow(() -> new PublisherException("Publisher does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        bookModel.savePublisher(publisherModel);
+        return BookMapper.toSavePublisherBook(bookModel);
+    }
 
+    @Transactional
+    public void toDeletePublisher(UUID id_bool){
+        BookModel bookModel = bookRepository.findById(id_bool)
+                .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        bookModel.deletePublisher();
+    }
+
+    @Transactional
+    public BookResponseDto toUpdateBook(UUID id, BookRequestDto dto){
+        BookModel model = bookRepository.findById(id)
+                .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        model.setName(dto.name());
+        model.setName(dto.name());
+        return BookMapper.toDto(model);
+    }
+
+    @Transactional
+    public void toDeleteBook(UUID id){
+        BookModel model = bookRepository.findById(id)
+                .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        bookRepository.delete(model);
+    }
 }

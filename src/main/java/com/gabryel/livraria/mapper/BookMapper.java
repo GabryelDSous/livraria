@@ -1,10 +1,7 @@
 package com.gabryel.livraria.mapper;
 
 import com.gabryel.livraria.dto.author.AuthorResponseDto;
-import com.gabryel.livraria.dto.book.BookRequestDto;
-import com.gabryel.livraria.dto.book.BookResponseDto;
-import com.gabryel.livraria.dto.book.Book_AllResponseDto;
-import com.gabryel.livraria.dto.book.Book_AuthorResponseDto;
+import com.gabryel.livraria.dto.book.*;
 import com.gabryel.livraria.dto.comment.Comment_BookResponseDto;
 import com.gabryel.livraria.dto.publisher.PublisherResponseDto;
 import com.gabryel.livraria.model.AuthorModel;
@@ -47,6 +44,13 @@ public class BookMapper {
                 model.getPublisher()==null?"Have no a Publisher":model.getPublisher().getName(),
                 authorNames,
                 commentModels
+        );
+        return dto;
+    }
+    public static Book_PublisherResponseDto toSavePublisherBook(BookModel model){
+        Book_PublisherResponseDto dto = new Book_PublisherResponseDto(
+                model.getName(),
+                model.getPublisher().getName()
         );
         return dto;
     }

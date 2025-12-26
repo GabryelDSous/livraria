@@ -49,4 +49,10 @@ public class BookModel implements Serializable {
         this.publisher = model;
         model.getBookModels().add(this);
     }
+    public void deletePublisher(){
+        if(this.publisher != null){
+            this.getPublisher().getBookModels().remove(this);
+            this.publisher = null;
+        }
+    }
 }
