@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @CrossOrigin(origins = "*")
@@ -29,5 +30,23 @@ public class PublisherController {
     public ResponseEntity<List<PublisherResponseDto>> toListAll(){
         List<PublisherResponseDto> responseDtos = publisherService.toListAll();
         return ResponseEntity.ok(responseDtos);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PublisherResponseDto> toFindById(@PathVariable(name = "id") UUID id){
+        PublisherResponseDto responseDto = publisherService.toFindById(id);
+        return ResponseEntity.ok(responseDto);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PublisherResponseDto> toUpdatePublisher(@PathVariable(name = "id") UUID id, @RequestBody @Valid PublisherRequestDto requestDto){
+        PublisherResponseDto responseDto = publisherService.toUpdatePublisher(id, requestDto);
+        return ResponseEntity.ok(responseDto);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> toDeletePublisher(@PathVariable(name = "id") UUID id){
+        publisherService.toDeletePublisher(id);
+        return ResponseEntity.ok("Publisher was deleted");
     }
 }
