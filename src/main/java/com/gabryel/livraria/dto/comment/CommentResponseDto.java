@@ -4,9 +4,9 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 
-public record CommentResponseDto(UUID id,
-                                 String name,
+public record CommentResponseDto(UUID id_comment,
+                                 String comment_name,
                                  String comment,
                                  LocalDateTime postingDate,
-                                 String bookName) {
+                                 String book_name) {
 }

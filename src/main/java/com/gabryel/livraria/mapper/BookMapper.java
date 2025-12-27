@@ -1,57 +1,59 @@
 package com.gabryel.livraria.mapper;
 
-import com.gabryel.livraria.dto.author.AuthorResponseDto;
 import com.gabryel.livraria.dto.book.*;
 import com.gabryel.livraria.dto.comment.Comment_BookResponseDto;
-import com.gabryel.livraria.dto.publisher.PublisherResponseDto;
 import com.gabryel.livraria.model.AuthorModel;
 import com.gabryel.livraria.model.BookModel;
 import com.gabryel.livraria.model.CommentModel;
-import com.gabryel.livraria.model.PublisherModel;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class BookMapper {
 
-    public static BookModel toModel(BookRequestDto dto){
-        BookModel model = new BookModel();
-        model.setName(dto.name());
-        model.setPublicationDate(dto.publicationDate());
-        return model;
+    public static BookModel toModel(BookRequestDto bookRequestDto){
+        BookModel bookModel = new BookModel();
+        bookModel.setName(bookRequestDto.book_name());
+        bookModel.setPublicationDate(bookRequestDto.publicationDate());
+        return bookModel;
     }
 
-    public static BookResponseDto toDto(BookModel model){
-        BookResponseDto dto = new BookResponseDto(model.getId(), model.getName(), model.getPublicationDate());
-        return dto;
+    public static BookResponseDto toDto(BookModel bookModel){
+        BookResponseDto bookResponseDto = new BookResponseDto(
+                bookModel.getId(),
+                bookModel.getName(),
+                bookModel.getPublicationDate());
+        return bookResponseDto;
     }
 
-    public static Book_AllResponseDto toListAllBooksDate(BookModel model){
+    public static Book_AllResponseDto toListAllBooksDate(BookModel bookModel){
         List<String> authorNames = new ArrayList<>();
-        for(AuthorModel authorName:model.getAuthor())
+        for(AuthorModel authorName: bookModel.getAuthor())
             authorNames.add(authorName.getName());
         List<Comment_BookResponseDto> commentModels = new ArrayList<>();
 
-        for(CommentModel commentModel:model.getComment()){
-            Comment_BookResponseDto commentBookResponseDto = new Comment_BookResponseDto(commentModel.getName(), commentModel.getComment());
+        for(CommentModel commentModel: bookModel.getComment()){
+            Comment_BookResponseDto commentBookResponseDto = new Comment_BookResponseDto(
+                    commentModel.getName(),
+                    commentModel.getComment());
             commentModels.add(commentBookResponseDto);
         }
 
-        Book_AllResponseDto dto = new Book_AllResponseDto(
-                model.getId(),
-                model.getName(),
-                model.getPublicationDate(),
-                model.getPublisher()==null?"Have no a Publisher":model.getPublisher().getName(),
+        Book_AllResponseDto book_allResponseDto = new Book_AllResponseDto(
+                bookModel.getId(),
+                bookModel.getName(),
+                bookModel.getPublicationDate(),
+                bookModel.getPublisher()==null?"Have no a Publisher": bookModel.getPublisher().getName(),
                 authorNames,
                 commentModels
         );
-        return dto;
+        return book_allResponseDto;
     }
-    public static Book_PublisherResponseDto toSavePublisherBook(BookModel model){
-        Book_PublisherResponseDto dto = new Book_PublisherResponseDto(
-                model.getName(),
-                model.getPublisher().getName()
+    public static Book_PublisherResponseDto toSavePublisherBook(BookModel bookModel){
+        Book_PublisherResponseDto book_publisherResponseDto = new Book_PublisherResponseDto(
+                bookModel.getName(),
+                bookModel.getPublisher().getName()
         );
-        return dto;
+        return book_publisherResponseDto;
     }
 }

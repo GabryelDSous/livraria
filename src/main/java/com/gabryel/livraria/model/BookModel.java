@@ -32,16 +32,13 @@ public class BookModel implements Serializable {
     @Column(nullable = false)
     private LocalDate publicationDate;
 
-//    ManyToOne
-    @ManyToOne(fetch = FetchType.LAZY) // optional = true
-    @JoinColumn(name = "publisher_id") // nullable = true
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "publisher_id")
     private PublisherModel publisher;
 
-//    @ManyToMany
     @ManyToMany(mappedBy = "bookModels", fetch = FetchType.LAZY)
     private Set<AuthorModel> author = new HashSet<>();
 
-//    @OneToMany
     @OneToMany(mappedBy = "bookModel")
     private Set<CommentModel> comment = new HashSet<>();
 

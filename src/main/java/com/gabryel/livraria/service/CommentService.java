@@ -27,49 +27,50 @@ public class CommentService {
     private BookRepository bookRepository;
 
     @Transactional
-    public CommentResponseDto toCreate(CommentRequestDto dto){
-        BookModel bookModel = bookRepository.findById(dto.bookId())
+    public CommentResponseDto toCreate(CommentRequestDto commentRequestDto){
+        BookModel bookModel = bookRepository.findById(commentRequestDto.id_book())
                 .orElseThrow(() -> new BookException("Books does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        CommentModel model = CommentMapper.toModel(dto);
-        model.saveBook(bookModel);
-        return CommentMapper.toDto(model);
+        CommentModel commentModel = CommentMapper.toModel(commentRequestDto);
+        commentModel.saveBook(bookModel);
+        commentRepository.save(commentModel);
+        return CommentMapper.toDto(commentModel);
     }
 
     public List<CommentResponseDto> toListAll(){
-        List<CommentModel> models = commentRepository.findAll();
-        if(models.isEmpty())
+        List<CommentModel> commentModels = commentRepository.findAll();
+        if(commentModels.isEmpty())
             throw new CommentException("no comments", HttpStatus.NO_CONTENT.value(), "Not Content");
-        return models.stream()
+        return commentModels.stream()
                 .map(CommentMapper::toDto)
                 .toList();
     }
 
-    public CommentResponseDto toFindById(UUID id){
-        CommentModel model = commentRepository.findById(id)
+    public CommentResponseDto toFindById(UUID id_comment){
+        CommentModel commentModel = commentRepository.findById(id_comment)
                 .orElseThrow(() -> new CommentException("Comment does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        return CommentMapper.toDto(model);
+        return CommentMapper.toDto(commentModel);
     }
 
-    public List<CommentResponseDto> toFindByName(String name){
-        List<CommentModel> model = commentRepository.findByNameContainingIgnoreCase(name);
-        if(model.isEmpty())
+    public List<CommentResponseDto> toFindByName(String name_comment){
+        List<CommentModel> commentModels = commentRepository.findByNameContainingIgnoreCase(name_comment);
+        if(commentModels.isEmpty())
             throw new CommentException("Comment does not exist", HttpStatus.NOT_FOUND.value(), "Not Found");
-        return model.stream()
+        return commentModels.stream()
                 .map(CommentMapper::toDto)
                 .toList();
     }
 
     @Transactional
-    public CommentResponseDto toUpdateComment(UUID id, Comment_UpdateRequestDto requestDto){
-        CommentModel commentModel = commentRepository.findById(id)
+    public CommentResponseDto toUpdateComment(UUID id_comment, Comment_UpdateRequestDto comment_updateRequestDto){
+        CommentModel commentModel = commentRepository.findById(id_comment)
                 .orElseThrow(() -> new CommentException("Comment does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        commentModel.setComment(requestDto.comment());
+        commentModel.setComment(comment_updateRequestDto.comment());
         return CommentMapper.toDto(commentModel);
     }
 
     @Transactional
-    public void toDeleteComment(UUID id){
-        CommentModel commentModel = commentRepository.findById(id)
+    public void toDeleteComment(UUID id_comment){
+        CommentModel commentModel = commentRepository.findById(id_comment)
                 .orElseThrow(() -> new CommentException("Comment does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         commentRepository.delete(commentModel);
     }

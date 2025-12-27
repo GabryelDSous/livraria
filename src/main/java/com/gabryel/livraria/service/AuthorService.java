@@ -29,62 +29,62 @@ public class AuthorService {
     private BookRepository bookRepository;
 
     @Transactional
-    public AuthorResponseDto toCreate(AuthorRequestDto dto){
-        List<AuthorModel> models = authorRepository.findByNameContainingIgnoreCase(dto.name());
-        if(!models.isEmpty())
-            throw new AuthorException("Author with name: '" + dto.name() + "' already exist", HttpStatus.CONFLICT.value(), "Conflict");
-        AuthorModel model = AuthorMapper.toModel(dto);
-        AuthorModel saved = authorRepository.save(model);
-        return AuthorMapper.toDto(saved);
+    public AuthorResponseDto toCreate(AuthorRequestDto authorRequestDto){
+        List<AuthorModel> authorModels = authorRepository.findByNameContainingIgnoreCase(authorRequestDto.author_name());
+        if(!authorModels.isEmpty())
+            throw new AuthorException("Author already exist", HttpStatus.CONFLICT.value(), "Conflict");
+        AuthorModel authorModel = AuthorMapper.toModel(authorRequestDto);
+        authorRepository.save(authorModel);
+        return AuthorMapper.toDto(authorModel);
     }
 
     public List<AuthorResponseDto> toListAll(){
-        List<AuthorModel> models = authorRepository.findAll();
-        models.sort(Comparator.comparing(AuthorModel::getName));
-        if(models.isEmpty())
+        List<AuthorModel> authorModels = authorRepository.findAll();
+        authorModels.sort(Comparator.comparing(AuthorModel::getName));
+        if(authorModels.isEmpty())
             throw new AuthorException("Authors does not exist", HttpStatus.NOT_FOUND.value(), "Not Found");
-        return models.stream()
+        return authorModels.stream()
                 .map(AuthorMapper::toDto)
                 .toList();
     }
 
-    public Author_BooksResponseDto toFindById(UUID id){
-        AuthorModel model = authorRepository.findById(id)
+    public Author_BooksResponseDto toFindById(UUID id_author){
+        AuthorModel authorModel = authorRepository.findById(id_author)
                 .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        return AuthorMapper.toSaveAuthorBook(model);
+        return AuthorMapper.toSaveAuthorBook(authorModel);
     }
 
     @Transactional
-    public Author_BooksResponseDto toSaveBooks(Author_BooksRequestDto dto){
-        AuthorModel authorModel = authorRepository.findById(dto.id_author())
+    public Author_BooksResponseDto toSaveBooks(Author_BooksRequestDto author_booksRequestDto){
+        AuthorModel authorModel = authorRepository.findById(author_booksRequestDto.id_author())
                 .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        BookModel bookModel = bookRepository.findById(dto.id_book())
+        BookModel bookModel = bookRepository.findById(author_booksRequestDto.id_book())
                 .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         authorModel.saveBook(bookModel);
         return AuthorMapper.toSaveAuthorBook(authorModel);
     }
 
     @Transactional
-    public void toDeleteBook(Author_BooksRequestDto dto){
-        AuthorModel authorModel = authorRepository.findById(dto.id_author())
+    public void toDeleteBook(Author_BooksRequestDto author_booksRequestDto){
+        AuthorModel authorModel = authorRepository.findById(author_booksRequestDto.id_author())
                 .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        BookModel bookModel = bookRepository.findById(dto.id_book())
+        BookModel bookModel = bookRepository.findById(author_booksRequestDto.id_book())
                 .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         authorModel.deleteBook(bookModel);
     }
 
     @Transactional
-    public AuthorResponseDto toUpdate(UUID id, AuthorRequestDto dto){
-        AuthorModel model = authorRepository.findById(id)
+    public AuthorResponseDto toUpdate(UUID id_author, AuthorRequestDto authorRequestDto){
+        AuthorModel authorModel = authorRepository.findById(id_author)
                 .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        model.setName(dto.name());
-        return AuthorMapper.toDto(model);
+        authorModel.setName(authorRequestDto.author_name());
+        return AuthorMapper.toDto(authorModel);
     }
 
     @Transactional
-    public void toDelete(UUID id){
-        AuthorModel model = authorRepository.findById(id)
+    public void toDelete(UUID id_author){
+        AuthorModel authorModel = authorRepository.findById(id_author)
                 .orElseThrow(() -> new AuthorException("Author does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        authorRepository.delete(model);
+        authorRepository.delete(authorModel);
     }
 }

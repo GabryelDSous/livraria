@@ -2,6 +2,7 @@ package com.gabryel.livraria.service;
 
 import com.gabryel.livraria.dto.publisher.PublisherRequestDto;
 import com.gabryel.livraria.dto.publisher.PublisherResponseDto;
+import com.gabryel.livraria.dto.publisher.Publisher_BookResponseDto;
 import com.gabryel.livraria.exception.PublisherException;
 import com.gabryel.livraria.mapper.PublisherMapper;
 import com.gabryel.livraria.model.PublisherModel;
@@ -21,41 +22,41 @@ public class PublisherService {
     private PublisherRepository publisherRepository;
 
     @Transactional
-    public PublisherResponseDto toCreate(PublisherRequestDto dto){
-        List<PublisherModel> model = publisherRepository.findByNameContainingIgnoreCase(dto.name());
-        if(!model.isEmpty())
+    public PublisherResponseDto toCreate(PublisherRequestDto publisherRequestDto){
+        List<PublisherModel> publisherModels = publisherRepository.findByNameContainingIgnoreCase(publisherRequestDto.publisher_name());
+        if(!publisherModels.isEmpty())
             throw new PublisherException("Publisher already exists", HttpStatus.CONFLICT.value(), "Conflict");
-        PublisherModel publisherModel = PublisherMapper.toModel(dto);
-        PublisherModel saved = publisherRepository.save(publisherModel);
-        return PublisherMapper.toDto(saved);
+        PublisherModel publisherModel = PublisherMapper.toModel(publisherRequestDto);
+        publisherRepository.save(publisherModel);
+        return PublisherMapper.toDto(publisherModel);
     }
 
     public List<PublisherResponseDto> toListAll(){
-        List<PublisherModel> models = publisherRepository.findAll();
-        if(models.isEmpty())
+        List<PublisherModel> publisherModels = publisherRepository.findAll();
+        if(publisherModels.isEmpty())
             throw new PublisherException("Publisher does not exists", HttpStatus.NOT_FOUND.value(), "Not Found");
-        return models.stream()
+        return publisherModels.stream()
                 .map(PublisherMapper::toDto)
                 .toList();
     }
 
-    public PublisherResponseDto toFindById(UUID id){
-        PublisherModel model = publisherRepository.findById(id)
+    public Publisher_BookResponseDto toFindById(UUID id_publisher){
+        PublisherModel publisherModel = publisherRepository.findById(id_publisher)
                 .orElseThrow(() -> new PublisherException("Publisher does not exists", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        return PublisherMapper.toListPublisherBooks(publisherModel);
+    }
+
+    @Transactional
+    public PublisherResponseDto toUpdatePublisher(UUID id_publisher, PublisherRequestDto publisherRequestDto){
+        PublisherModel model = publisherRepository.findById(id_publisher)
+                .orElseThrow(() -> new PublisherException("Publisher does not exists", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        model.setName(publisherRequestDto.publisher_name());
         return PublisherMapper.toDto(model);
     }
 
     @Transactional
-    public PublisherResponseDto toUpdatePublisher(UUID id, PublisherRequestDto requestDto){
-        PublisherModel model = publisherRepository.findById(id)
-                .orElseThrow(() -> new PublisherException("Publisher does not exists", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        model.setName(requestDto.name());
-        return PublisherMapper.toDto(model);
-    }
-
-    @Transactional
-    public void toDeletePublisher(UUID id){
-        PublisherModel model = publisherRepository.findById(id)
+    public void toDeletePublisher(UUID id_publisher){
+        PublisherModel model = publisherRepository.findById(id_publisher)
                 .orElseThrow(() -> new PublisherException("Publisher does not exists", HttpStatus.NOT_FOUND.value(), "Not Found"));
         publisherRepository.delete(model);
     }

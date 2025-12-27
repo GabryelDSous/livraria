@@ -8,22 +8,22 @@ import java.time.LocalDateTime;
 
 public class CommentMapper {
 
-    public static CommentModel toModel(CommentRequestDto dto){
-        CommentModel model = new CommentModel();
-        model.setName(dto.name());
-        model.setComment(dto.comment());
-        model.setPostingDate(LocalDateTime.now());
-        return model;
+    public static CommentModel toModel(CommentRequestDto commentRequestDto){
+        CommentModel commentModel = new CommentModel();
+        commentModel.setName(commentRequestDto.comment_name());
+        commentModel.setComment(commentRequestDto.comment());
+        commentModel.setPostingDate(LocalDateTime.now());
+        return commentModel;
     }
 
-    public static CommentResponseDto toDto(CommentModel model){
-        CommentResponseDto dto = new CommentResponseDto(
-                model.getId(),
-                model.getName(),
-                model.getComment(),
-                model.getPostingDate(),
-                model.getBookModel().getName()
+    public static CommentResponseDto toDto(CommentModel commentModel){
+        CommentResponseDto commentResponseDto = new CommentResponseDto(
+                commentModel.getId(),
+                commentModel.getName(),
+                commentModel.getComment(),
+                commentModel.getPostingDate(),
+                commentModel.getBookModel().getName()
         );
-        return dto;
+        return commentResponseDto;
     }
 }

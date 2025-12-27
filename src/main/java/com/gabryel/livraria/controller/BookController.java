@@ -20,44 +20,45 @@ public class BookController {
     private BookService bookService;
 
     @PostMapping
-    public ResponseEntity<BookResponseDto> toCreate(@RequestBody @Valid BookRequestDto requestDto){
-        BookResponseDto responseDto = bookService.toCreate(requestDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
+    public ResponseEntity<BookResponseDto> toCreate(@RequestBody @Valid BookRequestDto bookRequestDto){
+        BookResponseDto bookResponseDto = bookService.toCreate(bookRequestDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(bookResponseDto);
     }
 
     @GetMapping
     public ResponseEntity<List<BookResponseDto>> toListAll(){
-        List<BookResponseDto> models = bookService.toListAll();
-        return ResponseEntity.ok(models);
+        List<BookResponseDto> bookResponseDtos = bookService.toListAll();
+        return ResponseEntity.ok(bookResponseDtos);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Book_AllResponseDto> toFindById(@PathVariable(name = "id") UUID id){
-        Book_AllResponseDto responseDto = bookService.toFindById(id);
-        return ResponseEntity.ok(responseDto);
+    public ResponseEntity<Book_AllResponseDto> toFindById(@PathVariable(name = "id") UUID id_book){
+        Book_AllResponseDto book_allResponseDto = bookService.toFindById(id_book);
+        return ResponseEntity.ok(book_allResponseDto);
     }
 
     @PostMapping("/save-publisher")
-    public ResponseEntity<Book_PublisherResponseDto> toSavePublisher(@RequestBody @Valid Book_PublisherRequestDto requestDto){
-        Book_PublisherResponseDto responseDto = bookService.toSavePublisher(requestDto);
+    public ResponseEntity<Book_PublisherResponseDto> toSavePublisher(@RequestBody @Valid Book_PublisherRequestDto book_publisherRequestDto){
+        Book_PublisherResponseDto responseDto = bookService.toSavePublisher(book_publisherRequestDto);
         return ResponseEntity.ok(responseDto);
     }
 
     @DeleteMapping("/delete-publisher/{id}")
-    public ResponseEntity<String> toDeletePublisher(@PathVariable(name = "id") UUID id){
-        bookService.toDeletePublisher(id);
+    public ResponseEntity<String> toDeletePublisher(@PathVariable(name = "id") UUID id_publisher){
+        bookService.toDeletePublisher(id_publisher);
         return ResponseEntity.ok("Publisher was deleted");
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<BookResponseDto> toUpdateBook(@PathVariable(name = "id") UUID id, @RequestBody @Valid BookRequestDto dto){
-        BookResponseDto responseDto = bookService.toUpdateBook(id, dto);
-        return ResponseEntity.ok(responseDto);
+    public ResponseEntity<BookResponseDto> toUpdateBook(@PathVariable(name = "id") UUID id_book,
+                                                        @RequestBody @Valid BookRequestDto bookRequestDto){
+        BookResponseDto bookResponseDto = bookService.toUpdateBook(id_book, bookRequestDto);
+        return ResponseEntity.ok(bookResponseDto);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> toDeleteBook(@PathVariable(name = "id") UUID id){
-        bookService.toDeleteBook(id);
+    public ResponseEntity<String> toDeleteBook(@PathVariable(name = "id") UUID id_book){
+        bookService.toDeleteBook(id_book);
         return ResponseEntity.ok("Book was deleted");
     }
 }

@@ -25,60 +25,62 @@ public class BookService {
     private PublisherRepository publisherRepository;
 
     @Transactional
-    public BookResponseDto toCreate(BookRequestDto dto){
-        List<BookModel> models = bookRepository.findByNameContainingIgnoreCase(dto.name());
-        if(!models.isEmpty())
+    public BookResponseDto toCreate(BookRequestDto bookRequestDto){
+        List<BookModel> bookModels = bookRepository.findByNameContainingIgnoreCase(bookRequestDto.book_name());
+        if(!bookModels.isEmpty())
             throw new BookException("Book already exist", HttpStatus.CONFLICT.value(), "Conflict");
-        BookModel book = BookMapper.toModel(dto);
-        BookModel saved = bookRepository.save(book);
-        return BookMapper.toDto(saved);
+        BookModel bookModel = BookMapper.toModel(bookRequestDto);
+        bookRepository.save(bookModel);
+        return BookMapper.toDto(bookModel);
     }
 
     public List<BookResponseDto> toListAll(){
-        List<BookModel> models = bookRepository.findAll();
-        if(models.isEmpty())
+        List<BookModel> bookModels = bookRepository.findAll();
+        if(bookModels.isEmpty())
             throw new BookException("Books does not exist", HttpStatus.NOT_FOUND.value(), "Not Found");
-        return models.stream()
+        return bookModels.stream()
                 .map(BookMapper::toDto)
                 .toList();
     }
 
-    public Book_AllResponseDto toFindById(UUID id){
-        BookModel model = bookRepository.findById(id)
+    public Book_AllResponseDto toFindById(UUID id_book){
+        BookModel bookModel = bookRepository.findById(id_book)
                 .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        return BookMapper.toListAllBooksDate(model);
+        return BookMapper.toListAllBooksDate(bookModel);
     }
 
     @Transactional
-    public Book_PublisherResponseDto toSavePublisher(Book_PublisherRequestDto dto){
-        BookModel bookModel = bookRepository.findById(dto.id_book())
+    public Book_PublisherResponseDto toSavePublisher(Book_PublisherRequestDto book_publisherRequestDto){
+        BookModel bookModel = bookRepository.findById(book_publisherRequestDto.id_book())
                 .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        PublisherModel publisherModel = publisherRepository.findById(dto.id_publisher())
+        PublisherModel publisherModel = publisherRepository.findById(book_publisherRequestDto.id_publisher())
                 .orElseThrow(() -> new PublisherException("Publisher does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
+        if(bookModel.getPublisher() != null)
+            throw new BookException("Book already has a publisher", HttpStatus.CONFLICT.value(), "Conflict");
         bookModel.savePublisher(publisherModel);
         return BookMapper.toSavePublisherBook(bookModel);
     }
 
     @Transactional
-    public void toDeletePublisher(UUID id_bool){
-        BookModel bookModel = bookRepository.findById(id_bool)
+    public void toDeletePublisher(UUID id_book){
+        BookModel bookModel = bookRepository.findById(id_book)
                 .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
         bookModel.deletePublisher();
     }
 
     @Transactional
-    public BookResponseDto toUpdateBook(UUID id, BookRequestDto dto){
-        BookModel model = bookRepository.findById(id)
+    public BookResponseDto toUpdateBook(UUID id_book, BookRequestDto bookRequestDto){
+        BookModel bookModel = bookRepository.findById(id_book)
                 .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        model.setName(dto.name());
-        model.setName(dto.name());
-        return BookMapper.toDto(model);
+        bookModel.setName(bookRequestDto.book_name());
+        bookModel.setPublicationDate(bookRequestDto.publicationDate());
+        return BookMapper.toDto(bookModel);
     }
 
     @Transactional
-    public void toDeleteBook(UUID id){
-        BookModel model = bookRepository.findById(id)
+    public void toDeleteBook(UUID id_book){
+        BookModel bookModel = bookRepository.findById(id_book)
                 .orElseThrow(() -> new BookException("Book does not exist", HttpStatus.NOT_FOUND.value(), "Not Found"));
-        bookRepository.delete(model);
+        bookRepository.delete(bookModel);
     }
 }

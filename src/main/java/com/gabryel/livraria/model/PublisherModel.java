@@ -28,7 +28,6 @@ public class PublisherModel implements Serializable {
     @Column(nullable = false, unique = true)
     private String name;
 
-//    OneToMany
     @OneToMany(mappedBy = "publisher", fetch = FetchType.LAZY)
     private Set<BookModel> bookModels = new HashSet<>();
 }

@@ -11,27 +11,27 @@ import java.util.List;
 
 public class AuthorMapper {
 
-    public static AuthorModel toModel(AuthorRequestDto dto){
-        AuthorModel model = new AuthorModel();
-        model.setName(dto.name());
-        return model;
+    public static AuthorModel toModel(AuthorRequestDto authorRequestDto){
+        AuthorModel authorModel = new AuthorModel();
+        authorModel.setName(authorRequestDto.author_name());
+        return authorModel;
     }
 
-    public static AuthorResponseDto toDto(AuthorModel model){
-        AuthorResponseDto dto = new AuthorResponseDto(model.getId(), model.getName());
-        return dto;
+    public static AuthorResponseDto toDto(AuthorModel authorModel){
+        AuthorResponseDto authorResponseDto = new AuthorResponseDto(authorModel.getId(), authorModel.getName());
+        return authorResponseDto;
     }
 
-    public static Author_BooksResponseDto toSaveAuthorBook(AuthorModel model){
+    public static Author_BooksResponseDto toSaveAuthorBook(AuthorModel authorModel){
         List<String> booksName = new ArrayList<>();
-            for(BookModel bookModel:model.getBookModels()){
+            for(BookModel bookModel: authorModel.getBookModels()){
                 booksName.add(bookModel.getName());
         }
-        Author_BooksResponseDto authorBooksResponseDto = new Author_BooksResponseDto(
-                model.getId(),
-                model.getName(),
+        Author_BooksResponseDto author_booksResponseDto = new Author_BooksResponseDto(
+                authorModel.getId(),
+                authorModel.getName(),
                 booksName
         );
-        return authorBooksResponseDto;
+        return author_booksResponseDto;
     }
 }

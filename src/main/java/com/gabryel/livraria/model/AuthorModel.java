@@ -30,7 +30,6 @@ public class AuthorModel implements Serializable {
     @Column(nullable = false, unique = true)
     private String name;
 
-//    ManyToMany
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "tb_author_book",

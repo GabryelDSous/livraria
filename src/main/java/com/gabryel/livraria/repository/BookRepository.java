@@ -11,5 +11,4 @@ import java.util.UUID;
 @Repository
 public interface BookRepository extends JpaRepository<BookModel, UUID> {
     List<BookModel> findByNameContainingIgnoreCase(String name);
-    List<BookModel> findByPublicationDate(LocalDate date);
 }
